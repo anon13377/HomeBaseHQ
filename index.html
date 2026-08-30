@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Base HQ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header>
+  <h1>🧽 Home Base HQ</h1>
+  <p><strong>School Year Edition</strong> · Cleaning Missions · Monday through Friday</p>
+  <p>Every area of the house gets hit every single week.</p>
+  <div class="motto">A SPOT FOR EVERYTHING, AND EVERYTHING IN ITS SPOT</div>
+</header>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>renderNav("index.html");</script>
+
+<section>
+  <div class="scorebar" id="scorebar"></div>
+
+  <h2>Pick your day</h2>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="good">
+    <strong>The board clears itself every Monday morning.</strong> Whatever you check stays checked all week on this device, then Monday it wipes and you start fresh. Nobody has to remember to reset anything.
+  </div>
+
+  <h2>Every day, no matter what day it is</h2>
+  <div class="reslinks">
+    <a class="reslink g" href="everyday.html"><b>☀️ Every Day</b><span>Morning, after school, the Kitchen Shutdown after dinner, and the 5-Minute Reset. All unpaid, all required.</span></a>
+    <a class="reslink p" href="mroom.html"><b>💜 M's Room</b><span>The three zones, the Door Test, the Sleep Squad, and photos of what the room looks like when it is right.</span></a>
+    <a class="reslink p" href="totedump.html"><b>🎲 Tote Dump</b><span>The Friday ritual with the Lid Rule. This is the part that keeps the bins from filling up again.</span></a>
+  </div>
+
+  <h2>Look it up</h2>
+  <div class="reslinks">
+    <a class="reslink" href="method.html"><b>🧴 How To Clean</b><span>The pro method, the dishwasher done right, color coded rags, and what never to use on what.</span></a>
+    <a class="reslink" href="validate.html"><b>✅ Checking It</b><span>Self check versus verified, the Stranger Test, photo proof, and what happens when something does not pass.</span></a>
+    <a class="reslink" href="points.html"><b>🏆 Points and Extras</b><span>What things are worth, break thresholds, weekly tiers, the monthly first-Saturday block, and grown-up only jobs.</span></a>
+    <a class="reslink g" href="cards.html"><b>🖨️ Print Cards</b><span>Seven cards, one per page. Print on cardstock, laminate, and they wipe clean with a dry erase marker.</span></a>
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">How the week works, in one table</span></div>
+    <div class="bbody">
+      <table>
+        <tr><th style="width:76px">Day</th><th>Zone of the Day (split, never the same room at once)</th><th>Mission 2</th></tr>
+        <tr><td><a href="mon.html"><strong>MON</strong></a></td><td>🍳 Kitchen</td><td>E: room reset · M: Zone A, Sleep and Totes</td></tr>
+        <tr><td><a href="tue.html"><strong>TUE</strong></a></td><td>🚿 Bathroom</td><td>E: Stairs · M: Trash round and entry hooks</td></tr>
+        <tr><td><a href="wed.html"><strong>WED</strong></a></td><td>🛋️ Living room</td><td>E: desk and dresser · M: Zone B, Desk and Dresser</td></tr>
+        <tr><td><a href="thu.html"><strong>THU</strong></a></td><td>🚪 Garage door entry</td><td>E: closet and drawers · M: Stair Sweep, no vacuum</td></tr>
+        <tr><td><a href="fri.html"><strong>FRI</strong></a></td><td>🧹 Floors</td><td>Team: Zone C + Tote Dump</td></tr>
+      </table>
+      <p><span class="pill">Kitchen · Mon</span><span class="pill">Bathroom · Tue</span><span class="pill">Stairs · Tue + Thu</span><span class="pill">Living room · Wed</span><span class="pill">Garage entry · Thu</span><span class="pill">All floors · Fri</span><span class="pill">E's room · Mon, Wed, Thu</span><span class="pill">M's room · Mon, Wed, Fri</span></p>
+      <p style="margin-bottom:0">Every zone gets touched at least once a week. The stairs and M's room get hit twice on purpose: stairs collect everything, and M's room is the one that has to stay clean.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">The three rules that make the whole thing work</span></div>
+    <div class="bbody">
+      <ol>
+        <li><strong>The Lid Rule.</strong> If the tote lid does not close, one more thing goes. The tote is the limit, so nobody has to argue. And the kid picks what leaves, never a grown-up.</li>
+        <li><strong>The Stranger Test.</strong> Would somebody who has never been in this room agree it is done, without you explaining anything? That is what "done" means.</li>
+        <li><strong>Points are for two things only:</strong> the two daily zone missions and the Friday bonuses. Everything else is unpaid. That is published on purpose, so the negotiating stops before it starts.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="danger">
+    <strong>Safety rules that beat every other rule on this site.</strong>
+    One cleaning product per room, never two, and never bleach for a kid.
+    Sharp knives are grown-ups only, in and out of the dishwasher.
+    Nobody carries the heavy corded vacuum on the stairs.
+    Never carry mop water between the kitchen and the bathroom.
+    Never glass cleaner on a TV screen.
+  </div>
+</section>
+
+<footer>
+  Home Base HQ · School Year Cleaning Edition · Built for E and M<br>
+  A spot for everything, and everything in its spot.
+</footer>
+
+<script>
+renderScorebar({hideJump:false});
+(function(){
+  const t = todayId();
+  document.getElementById("tiles").innerHTML = DAYS.map(d=>{
+    const p = dayProgress(d);
+    return '<a class="tile '+d.id+(d.id===t?' today':'')+'" href="'+d.id+'.html">' +
+      (d.id===t ? '<span class="today-flag">TODAY</span><br>' : '') +
+      '<span class="d">'+d.name.toUpperCase()+'</span>' +
+      '<div class="z">'+d.zone+'</div>' +
+      '<div class="p" data-progtext>'+p.done+' of '+p.total+' done</div>' +
+      '<div class="prog" data-prog="'+d.id+'"><i style="width:'+p.pct+'%"></i></div>' +
+      '</a>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Friday · Home Base HQ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="fri">
+  <h1>Friday · 🧹 FLOORS + TOTE DUMP</h1>
+  <p>Floor Friday. Vacuum before you mop, and then it is Tote Dump time.</p>
+  <div class="motto">TIME CAP · M 15 MIN · E 20 MIN</div>
+</header>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>renderNav("fri.html");</script>
+
+<section>
+  <div class="scorebar" id="scorebar"></div>
+
+  <div class="timerbox">
+    <div style="font-weight:700;letter-spacing:1px;margin-bottom:6px">⏱️ MISSION TIMER</div>
+    <div class="clock" id="clock">15:00</div>
+    <div class="presets" id="presets">
+      <button data-min="5">5</button>
+      <button data-min="10">10</button>
+      <button data-min="15" class="on">15 · M cap</button>
+      <button data-min="20">20 · E cap</button>
+    </div>
+    <div class="tctrl">
+      <button class="gold" id="tStart">Start</button>
+      <button class="ghost" id="tReset">Reset</button>
+    </div>
+    <div style="font-size:13px;opacity:.9;margin-top:9px">You are racing the clock, not each other.</div>
+  </div>
+
+  <div id="day"></div>
+</section>
+
+<footer>
+  Home Base HQ · <a href="index.html">Home</a> · <a href="cards.html">Print this week's cards</a><br>
+  The board clears itself every Monday morning.
+</footer>
+
+<script>
+  renderScorebar({hideJump:true});
+  renderDay("fri");
+  initTimer(20);
+</script>
+</body>
+</html>

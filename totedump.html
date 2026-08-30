@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tote Dump · Home Base HQ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="fri">
+  <h1>🎲 The Tote Dump Derby</h1>
+  <p>Every Friday · 15 minutes · 50 points</p>
+  <div class="motto">IF THE LID DOES NOT CLOSE, ONE MORE THING GOES</div>
+</header>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>renderNav("totedump.html");</script>
+
+<section>
+  <div class="scorebar" id="scorebar"></div>
+
+  <div class="intro">
+    This is the whole reason the reset happened. The boxes were never the problem. The problem was that nothing ever came <em>out</em> of them. So once a week, one tote gets dumped, sorted, and refilled, and the lid has to close.
+  </div>
+
+  <div class="alert">
+    <strong>Why the totes overflowed.</strong> Bins answer the question "where does this go." They do not answer "how much of this should exist." With no way to take things back out, a bin turns into a junk drawer with a lid. That is exactly what happened, and this ritual is what keeps it from happening again.
+  </div>
+
+  <div class="timerbox">
+    <div style="font-weight:700;letter-spacing:1px;margin-bottom:6px">⏱️ TOTE DUMP TIMER</div>
+    <div class="clock" id="clock">15:00</div>
+    <div class="presets" id="presets">
+      <button data-min="10">10</button>
+      <button data-min="15" class="on">15 · the real one</button>
+      <button data-min="20">20</button>
+    </div>
+    <div class="tctrl">
+      <button class="gold" id="tStart">Start</button>
+      <button class="ghost" id="tReset">Reset</button>
+    </div>
+    <div style="font-size:13px;opacity:.9;margin-top:9px">Music on. You are racing the clock, not each other.</div>
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">🎲 Spin for your tote</span></div>
+    <div class="bbody">
+      <div class="spin" id="spinOut">Press spin</div>
+      <div style="text-align:center;margin-top:12px">
+        <button class="gold" onclick="spinTote()">🎲 SPIN</button>
+        <button class="ghost" onclick="document.getElementById('spinOut').textContent='Press spin'">Clear</button>
+      </div>
+      <p style="margin:12px 0 0"><em>Override: if one tote is visibly overflowing, skip the spin. That one is today's tote.</em></p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">The rules, in order</span><span class="tag">CHECK AS YOU GO</span></div>
+    <div class="bbody"><div id="rules"></div></div>
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">🔒 The Lid Rule</span><span class="tag new">THE IMPORTANT ONE</span></div>
+    <div class="bbody">
+      <p style="font-size:17px;margin-top:0"><strong>Refill the tote and try the lid. If the lid does not close, one more thing has to go.</strong></p>
+      <p>The tote is the limit. Nobody has to argue about it and nobody has to be the bad guy, because the lid decides.</p>
+      <p style="margin-bottom:0"><strong>And M picks what goes, not a grown-up.</strong> Her stuff, her call, even when a grown-up disagrees. That is the rule that makes the whole thing actually work instead of turning into a fight.</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="block"><div class="bhead"><span class="btitle">📦 The Maybe Box</span></div><div class="bbody">
+      <p>Not sure about something? It does not have to be decided right now. It goes in the Maybe Box.</p>
+      <p style="margin-bottom:0">The Maybe Box gets opened again in <strong>4 weeks</strong>. If she never went looking for it in a month, it goes then, and it is easy, because she already proved she did not need it.</p>
+    </div></div>
+
+    <div class="block"><div class="bhead"><span class="btitle">🔄 The Rotation Tote</span><span class="tag new">NEW</span></div><div class="bbody">
+      <p>One extra tote lives in the closet. Toys that go in it are not gone, they are just resting. During the Tote Dump you swap a few things in and out, and the ones that come back feel new again.</p>
+      <p style="margin-bottom:0"><strong>It gets no schedule of its own, on purpose.</strong> It only ever happens during the Tote Dump, which is already happening. Any system with a second calendar dies, so this one does not get a second calendar.</p>
+    </div></div>
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">Scoring the Derby</span></div>
+    <div class="bbody">
+      <table>
+        <tr><th>Thing</th><th style="width:120px">Points</th></tr>
+        <tr><td>Tote fully dumped, sorted, and refilled</td><td><strong>50</strong></td></tr>
+        <tr><td>Beat the 15 minute timer</td><td><strong>+15</strong></td></tr>
+        <tr><td>Before and after photo from the X</td><td><strong>+10</strong></td></tr>
+        <tr><td>Every lid in the room closes at Friday check</td><td><strong>+25 each</strong></td></tr>
+        <tr><td>Five Door Test passes in a row this week</td><td><strong>+50</strong></td></tr>
+      </table>
+      <p style="margin-bottom:0">Check these off on the <a href="fri.html">Friday page</a>. <strong>Do not skip a Friday.</strong> A skipped week is not a missing 50 points, it is the start of the exact thing that made the reset necessary. The streak is the point.</p>
+    </div>
+  </div>
+
+  <div class="alert">
+    <strong>One In, One Out, all week long.</strong> New toy, new craft kit, new anything? Something already in that tote leaves the same day. Applied the moment the new thing arrives, not saved up for a big cleanup day. This is what stops the bins from ever filling up again.
+  </div>
+</section>
+
+<footer>Home Base HQ · <a href="index.html">Home</a> · <a href="fri.html">Friday page</a></footer>
+
+<script>
+renderScorebar({hideJump:false});
+initTimer(15);
+
+const RULES = [
+ "<b>Before photo.</b> Stand on the taped X. One picture of the tote, full and open.",
+ "<b>Timer, 15 minutes.</b> Music on.",
+ "<b>Dump the whole thing out on the bed.</b> All of it. Not \"go through it,\" dump it. You cannot sort what you cannot see.",
+ "<b>🟩 LIVES HERE</b> pile: goes back in this tote.",
+ "<b>🟦 LIVES SOMEWHERE ELSE</b> pile: gets walked to its real spot before the timer ends.",
+ "<b>🟥 GOES</b> pile: broken, outgrown, or untouched since the reset.",
+ "<b>THE LID RULE.</b> Refill and try the lid. Will not close? One more thing goes.",
+ "<b>Not sure?</b> Into the Maybe Box, opened again in 4 weeks.",
+ "<b>Swap a few things with the Rotation Tote</b> in the closet.",
+ "<b>The GOES bag leaves the house today.</b> It does not sit in the garage. A bag that sits is just a bigger tote.",
+ "<b>After photo</b>, same spot as the before. That side by side is the actual reward."
+];
+document.getElementById("rules").innerHTML =
+  RULES.map((t,i)=> chk("td-rule-"+i, t, "m")).join("");
+wireChecks();
+</script>
+</body>
+</html>

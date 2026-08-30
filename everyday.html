@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Day · Home Base HQ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header>
+  <h1>☀️ Every Day</h1>
+  <p>Morning · After school · After dinner · Before bed</p>
+  <div class="motto">ZERO POINTS · NOT OPTIONAL</div>
+</header>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>renderNav("everyday.html");</script>
+
+<section>
+  <div class="scorebar" id="scorebar"></div>
+
+  <div class="intro">
+    These are not missions and they never earn points. They are the price of living here, not a job. Check them off as you go. Like everything else on this site, they clear themselves Monday morning.
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">☀️ MORNING · about 6 minutes</span><span class="tag free">0 pts</span></div>
+    <div class="bbody">
+      <div class="grid2">
+        <div class="kidcard e"><div class="kidname">E</div><div id="am-e"></div></div>
+        <div class="kidcard m"><div class="kidname">M</div><div id="am-m"></div></div>
+      </div>
+      <div class="alert" style="margin-bottom:0"><strong>No cleaning missions in the morning.</strong> That is on purpose. A twenty minute job in front of a bus deadline was never going to work, and failing before 8am wrecks the whole rest of the day. Missions happen after school.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">🎒 RIGHT AFTER SCHOOL · about 4 minutes</span><span class="tag free">0 pts</span><span class="tag new">NEW</span></div>
+    <div class="bbody">
+      <p>This happens at the garage door hooks, before anything else. Before a snack, before screens.</p>
+      <div class="grid2">
+        <div class="kidcard e"><div class="kidname">E</div><div id="pm-e"></div></div>
+        <div class="kidcard m"><div class="kidname">M</div><div id="pm-m"></div></div>
+      </div>
+      <div class="good" style="margin-bottom:0"><strong>Then your two missions.</strong> Timer on. <a href="index.html">Pick today's card</a>. M gets 15 minutes, E gets 20.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">🍽️ AFTER DINNER · THE KITCHEN SHUTDOWN · about 10 minutes</span><span class="tag free">0 pts</span><span class="tag new">NEW</span></div>
+    <div class="bbody">
+      <div class="alert" style="margin-top:0"><strong>Mom and Dad put the food away.</strong> Kids do not touch leftovers, containers, or the fridge. That step is not yours. Skip straight past it.</div>
+      <div id="dinner"></div>
+      <div class="danger"><strong>Knives.</strong> Sharp knives are grown-ups only. Do not load them, do not unload them, do not move them. Butter knives only, blade down. See a sharp knife in the sink? Leave it and tell a grown-up.</div>
+      <div class="good"><strong>🏆 Kitchen Closed bonus, +10 each.</strong> If the whole Shutdown gets done and nobody had to remind you. The job itself is not worth points. Starting it yourselves is. Check that one off on <a href="index.html">today's day page</a>.</div>
+      <p style="margin-bottom:0">Every rule here has a reason, and the reasons are on <a href="method.html">How To Clean</a>.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">🌙 THE 5-MINUTE RESET · before bed</span><span class="tag free">0 pts</span></div>
+    <div class="bbody">
+      <p>Set the timer for 5 minutes. Same time every night. This is a routine, not a punishment, and it happens whether the day was great or terrible.</p>
+      <div class="grid2">
+        <div class="kidcard e"><div class="kidname">E</div><div id="pm2-e"></div></div>
+        <div class="kidcard m"><div class="kidname">M</div><div id="pm2-m"></div></div>
+      </div>
+      <p style="margin-bottom:0"><em>Five minutes at night saves twenty on Saturday. That is the entire reason it exists.</em></p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">📄 The paper flow: two trays on the kitchen counter</span><span class="tag new">NEW</span></div>
+    <div class="bbody">
+      <p><strong>IN tray</strong> is for anything that needs a grown-up: permission slips, forms, things to sign, notes from a teacher. A grown-up empties it every night.</p>
+      <p style="margin-bottom:0"><strong>OUT tray</strong> is for anything signed and finished, and for homework that is done. It goes back into the backpack during the 5-Minute Reset. If it is still in the OUT tray at bedtime and not in the backpack, that is a miss.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Home Base HQ · <a href="index.html">Home</a> · <a href="cards.html">Card 1 is this page, printed</a>
+</footer>
+
+<script>
+renderScorebar({hideJump:false});
+
+const AM = ["Make your bed. Blanket flat, pillows up, stuffies on top",
+  "Empty the dishwasher if it is clean. Bottom rack, then silverware, then top",
+  "Clothes off your floor and into the hamper",
+  "Backpack and coat on the hook"];
+const PM = ["Backpack off, unzipped, on the bench",
+  "Every paper out. Anything to sign goes in the IN tray",
+  "Lunchbox out and opened on the counter",
+  "Backpack zipped, back on its hook",
+  "Shoes off and paired in the row, coat on the hook"];
+const NIGHT = ["Bedroom floor to its spots",
+  "Anything of yours in the living room to its spot",
+  "Plates and cups to the kitchen counter",
+  "Tomorrow's clothes set out, shoes in the cube",
+  "Backpack packed, OUT tray emptied into it, on its hook",
+  "The Door Test"];
+
+const DINNER = [
+  ["1","both","<b>Clear the table.</b> Both of you. Everything to the counter. Nothing else starts until the table is empty."],
+  ["2","m","<b>Scrape, do not rinse.</b> Chunks into the trash, leave the film. The detergent literally needs food to grab onto, so rinsing it all off makes it clean worse."],
+  ["3","e","<b>Load the bottom rack.</b> Dirty side facing the middle, because that is where the sprayer is. Big stuff to the sides and back. Nothing touching anything."],
+  ["4","m","<b>Load the top rack.</b> Cups, glasses and bowls upside down and tilted. Anything facing up fills with dirty water. Plastic on the top rack only."],
+  ["5","e","<b>Silverware.</b> Handles up. Mix them up, never two spoons stacked cupped together. Butter knives blade down."],
+  ["6","e","<b>Spin both spray arms with your hand.</b> If one bumps into something, move the thing. Skip this and half the load comes out dirty."],
+  ["7","e","<b>Detergent in, door shut, press start.</b> Only if it is actually full."],
+  ["8","m","<b>Wipe the counters, then the table.</b> Counters first, table last, so the table is the finish line."]
+];
+
+function fill(el, prefix, list, kid){
+  document.getElementById(el).innerHTML =
+    list.map((t,i)=> chk(prefix+"-"+i, t, kid)).join("");
+}
+fill("am-e","d-am-e",AM,"e");   fill("am-m","d-am-m",AM,"m");
+fill("pm-e","d-pm-e",PM,"e");   fill("pm-m","d-pm-m",PM,"m");
+fill("pm2-e","d-nt-e",NIGHT,"e"); fill("pm2-m","d-nt-m",NIGHT,"m");
+
+document.getElementById("dinner").innerHTML = '<ol class="seq">' + DINNER.map(r=>{
+  const who = r[1]==="both" ? '<span class="tag free">BOTH</span>'
+            : r[1]==="e" ? '<span class="tag e">E</span>' : '<span class="tag m">M</span>';
+  return '<li><span class="stepnum">'+r[0]+'</span><div>'+who+' '+r[2]+'</div></li>';
+}).join('') + '</ol>' +
+'<div style="border-top:1px dashed var(--line);margin-top:10px;padding-top:8px">' +
+DINNER.map((r,i)=> chk("d-din-"+i, "Step "+r[0]+" done", r[1]==="m"?"m":"e")).join('') + '</div>';
+
+wireChecks();
+</script>
+</body>
+</html>

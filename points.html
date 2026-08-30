@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Points and Extras · Home Base HQ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="thu">
+  <h1>🏆 Points and Extras</h1>
+  <p>What things are worth · Monthly jobs · Grown-up only jobs</p>
+  <div class="motto">POINTS ARE FOR TWO THINGS ONLY</div>
+</header>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>renderNav("points.html");</script>
+
+<section>
+  <div class="scorebar" id="scorebar"></div>
+
+  <div class="danger">
+    <strong>The rule that stops the negotiating.</strong> Points exist for <strong>two things only</strong>: the two daily zone missions, and the Friday bonuses. Nothing else on this whole site is worth points and nothing else ever will be. Do not ask. The daily musts are unpaid because they are the price of living here, not a job.
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">What things are worth</span></div>
+    <div class="bbody">
+      <table>
+        <tr><th>Thing</th><th style="width:140px">Points</th></tr>
+        <tr><td>Zone of the Day (Mission 1)</td><td>20</td></tr>
+        <tr><td>Second mission (your room, stairs, trash round)</td><td>20</td></tr>
+        <tr><td><strong>A normal day</strong></td><td><strong>40</strong></td></tr>
+        <tr><td>Friday Tote Dump</td><td>+50</td></tr>
+        <tr><td>Beat the 15 minute Tote Dump timer</td><td>+15</td></tr>
+        <tr><td>Before and after photo from the X</td><td>+10</td></tr>
+        <tr><td>Every lid in the room closes at Friday check</td><td>+25 each</td></tr>
+        <tr><td>Five Door Test passes in a row</td><td>+50</td></tr>
+        <tr><td>Kitchen Shutdown with no reminder</td><td>+10 each, per day</td></tr>
+        <tr><td>Morning musts, backpack ritual, Kitchen Shutdown, unloading, night reset</td><td><strong>0. Required.</strong></td></tr>
+      </table>
+      <p style="margin-bottom:0">A clean week with no bonuses is <strong>200</strong>. A full week with everything is <strong>400</strong>.</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="block"><div class="bhead"><span class="btitle">Break thresholds, school nights</span></div><div class="bbody">
+      <table>
+        <tr><th>Today</th><th>Screen time</th></tr>
+        <tr><td>20</td><td>30 min</td></tr>
+        <tr><td>40, both missions</td><td>1 hour</td></tr>
+        <tr><td>40 plus all the musts and a Door Test pass</td><td>1 hour 30</td></tr>
+      </table>
+      <p style="margin-bottom:0">Homework comes before screens no matter what the points say.</p>
+    </div></div>
+
+    <div class="block"><div class="bhead"><span class="btitle">Weekly tiers</span></div><div class="bbody">
+      <table>
+        <tr><th style="width:110px">Points</th><th>Reward</th></tr>
+        <tr><td>200</td><td>Pick a treat</td></tr>
+        <tr><td>280</td><td>Movie night</td></tr>
+        <tr><td>340</td><td>Game night</td></tr>
+        <tr><td>400</td><td>Family outing, or a Saturday screen day</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="alert">
+    <strong>Behavior rules, unchanged from the summer.</strong> No swearing. No yelling. No sass. 3 strikes today freezes breaks. 5 strikes in a week drops the weekly reward one tier. You can take a strike back off by helping without being asked.
+  </div>
+
+  <h2>Monthly and grown-up jobs</h2>
+  <div class="intro">Everything that does not fit in a 15 or 20 minute weekday lives here. <strong>The monthly list happens on the first Saturday of the month</strong> so it has a real trigger instead of quietly never happening.</div>
+
+  <div class="grid2">
+    <div class="block"><div class="bhead"><span class="btitle">📅 First Saturday · 30 minutes · kids</span><span class="tag mon">MONTHLY</span></div><div class="bbody">
+      <div id="monthly"></div>
+    </div></div>
+
+    <div class="block"><div class="bhead"><span class="btitle">🧑 Grown-ups only</span><span class="tag adult">ADULT</span></div><div class="bbody">
+      <ul>
+        <li><strong>Sharp knives</strong>, always, in and out of the dishwasher</li>
+        <li><strong>Putting food away</strong> after dinner, and anything inside the fridge</li>
+        <li><strong>Vacuuming the stairs</strong> if the only vacuum is the big corded one</li>
+        <li>Any cleaner that is not the one approved kid spray</li>
+        <li>Anything bleach</li>
+        <li>Anything that needs a ladder or a step stool above waist height</li>
+        <li>The oven and the stovetop burners</li>
+        <li>Showerhead descaling</li>
+        <li>The <a href="validate.html">Sunday audit</a></li>
+        <li>Emptying the IN tray every night</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">📈 The age step, announced now so it is not a surprise later</span></div>
+    <div class="bbody">
+      <p style="margin-bottom:0">E is doing harder work than M for the same points right now, and that is on purpose, because she is older and faster. <strong>On E's next birthday her cap goes to 25 minutes and she picks up the dishwasher filter and the stair vacuum with the cordless.</strong> On M's next birthday her cap goes to 20 minutes and she takes over the silverware. Saying it out loud in advance means nobody gets to argue that it was sprung on them.</p>
+    </div>
+  </div>
+</section>
+
+<footer>Home Base HQ · <a href="index.html">Home</a> · <a href="COUNCIL-cleaning-system-2026-08-30.md">Why the system is built this way</a></footer>
+
+<script>
+renderScorebar({hideJump:false});
+const MONTHLY = [
+ "<b>Pull and Vacuum</b> under M's bed: all three totes out, vacuum, wipe the lids, slide back",
+ "Sleep Squad through the wash",
+ "Wash the doormat with soap and water, <b>both sides</b>",
+ "Baseboards in the living room",
+ "Floor vents and registers",
+ "Full cabinet fronts in the kitchen",
+ "Windowsills",
+ "Wipe out the trash cans themselves, not just new bags",
+ "Rinse the dishwasher filter",
+ "Bathroom exhaust fan cover",
+ "Open the Maybe Box if it has been 4 weeks"
+];
+document.getElementById("monthly").innerHTML = MONTHLY.map((t,i)=> chk("mo-"+i, t, "e")).join("");
+wireChecks();
+</script>
+</body>
+</html>

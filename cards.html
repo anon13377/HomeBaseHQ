@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Base HQ: Print Cards</title>
+<style>
+:root{--teal:#0e7c7b;--teal-d:#0a5958;--gold:#f4a825;--e:#0e7c7b;--m:#7c4dbe;--m-d:#5b3391;--line:#c9d6d3;--ink:#1a2b2b}
+*{box-sizing:border-box}
+body{margin:0;background:#e8eeec;font-family:'Segoe UI',system-ui,sans-serif;color:var(--ink)}
+.toolbar{position:sticky;top:0;z-index:9;background:var(--teal-d);color:#fff;padding:12px 18px;display:flex;
+  gap:14px;align-items:center;flex-wrap:wrap}
+.toolbar h1{font-size:17px;margin:0;flex:1;min-width:220px}
+.toolbar button{font:inherit;background:var(--gold);color:#4a3200;border:0;border-radius:8px;padding:8px 18px;font-weight:700;cursor:pointer}
+.toolbar a{color:#fff;font-size:14px}
+.note{max-width:1000px;margin:16px auto;padding:0 18px;font-size:14.5px;color:#3a4a4a;line-height:1.55}
+
+.card{
+  width:7.5in;min-height:10in;margin:22px auto;background:#fff;padding:0.42in 0.5in;
+  border:1px solid var(--line);box-shadow:0 3px 14px rgba(0,0,0,.12);page-break-after:always;
+  display:flex;flex-direction:column;
+}
+.card:last-child{page-break-after:auto}
+.chead{display:flex;align-items:baseline;gap:12px;border-bottom:5px solid var(--teal);padding-bottom:8px;margin-bottom:4px;flex-wrap:wrap}
+.day{font-size:40px;font-weight:900;letter-spacing:-1px;line-height:1;color:var(--teal-d)}
+.zonename{font-size:22px;font-weight:800;color:#000;flex:1}
+.cap{font-size:14px;font-weight:800;background:var(--gold);color:#4a3200;padding:4px 12px;border-radius:14px;white-space:nowrap}
+.sub{font-size:13px;color:#4a5c5c;margin:6px 0 12px;font-weight:600;letter-spacing:.2px}
+
+.cols{display:flex;gap:20px;flex:1}
+.col{flex:1;min-width:0}
+.who{font-size:19px;font-weight:900;letter-spacing:.5px;padding:5px 0 5px 10px;margin-bottom:6px;color:#fff;border-radius:6px}
+.who.e{background:var(--e)}
+.who.m{background:var(--m)}
+.mtitle{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:#54666a;margin:12px 0 4px}
+.mtitle:first-of-type{margin-top:4px}
+.t{display:flex;gap:8px;align-items:flex-start;margin:0 0 7px;font-size:13.6px;line-height:1.33}
+.box{width:17px;height:17px;border:2.2px solid #47595c;border-radius:3px;flex:none;margin-top:1px}
+.box.m{border-color:var(--m)}
+.t b{font-weight:800}
+
+.foot{margin-top:12px;border-top:2.5px dashed var(--line);padding-top:9px;display:flex;gap:16px;font-size:12.4px;color:#3d4f52}
+.foot .sig{flex:1}
+.sigline{display:inline-block;border-bottom:1.8px solid #7d8f92;min-width:88px;margin-left:5px}
+.warn{background:#fff4e2;border-left:5px solid var(--gold);padding:7px 11px;font-size:12.6px;margin:9px 0 0;line-height:1.4}
+.stop{background:#fdecea;border-left:5px solid #d0453d;padding:7px 11px;font-size:12.6px;margin:9px 0 0;line-height:1.4}
+
+/* everyday + door cards */
+.card.every .chead{border-bottom-color:var(--gold)}
+.card.every .day{color:#8a6100}
+.card.door .chead{border-bottom-color:var(--m)}
+.card.door .day{color:var(--m-d)}
+.big{font-size:15px;line-height:1.5}
+.blk{margin-bottom:13px}
+.blkhead{font-size:15.5px;font-weight:900;color:#fff;background:var(--teal-d);padding:5px 11px;border-radius:6px;margin-bottom:7px}
+.blkhead.g{background:#8a6100}
+.blkhead.p{background:var(--m-d)}
+.huge{font-size:26px;font-weight:900;text-align:center;color:var(--m-d);line-height:1.25;margin:14px 0}
+.rule{border:3px solid var(--m);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:15px;line-height:1.45}
+
+@media print{
+  @page{size:letter portrait;margin:0.3in}
+  body{background:#fff}
+  .toolbar,.note{display:none}
+  .card{margin:0;box-shadow:none;border:0;width:auto;min-height:auto;padding:0.15in 0.25in}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <h1>🖨️ Home Base HQ · Daily Cards</h1>
+  <button onclick="window.print()">Print all 7 cards</button>
+  <a href="index.html">← Home</a> <a href="everyday.html">Every Day</a> <a href="mroom.html">M's Room</a>
+</div>
+
+<div class="note">
+  <strong>7 cards, one per page.</strong> These match the live pages exactly, so a card and its day page never disagree. Print single-sided on cardstock, laminate, and they become dry erase. Card 1 goes inside the kitchen cabinet. Cards 2 through 6 go wherever the day happens, or clip all five to one ring. Card 7 goes on M's bedroom door.
+  <br><br>Checkboxes are open squares on purpose so a dry-erase marker wipes clean. Two signature lines at the bottom of each card: the kid initials <em>Self</em>, a grown-up initials <em>Verified</em>.
+</div>
+
+<!-- ============ CARD 1: EVERY DAY ============ -->
+<div class="card every">
+  <div class="chead">
+    <div class="day">EVERY<br>DAY</div>
+    <div class="zonename">The stuff that is never optional</div>
+    <div class="cap">0 POINTS</div>
+  </div>
+  <div class="sub">These earn nothing. They are the price of living here, not a job. Do not ask for points.</div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="blk">
+        <div class="blkhead g">☀️ MORNING · 6 MIN</div>
+        <div class="t"><span class="box"></span><span><b>Make your bed.</b> Blanket flat, pillows up, Sleep Squad on top</span></div>
+        <div class="t"><span class="box"></span><span><b>Empty the dishwasher</b> if it is clean. Bottom rack, then silverware, then top</span></div>
+        <div class="t"><span class="box"></span><span><b>Clothes off your floor</b> into the hamper</span></div>
+        <div class="t"><span class="box"></span><span><b>Backpack and coat on the hook</b></span></div>
+        <div class="warn">No cleaning missions in the morning. On purpose.</div>
+      </div>
+
+      <div class="blk">
+        <div class="blkhead g">🎒 AFTER SCHOOL · 4 MIN</div>
+        <div class="t"><span class="box"></span><span>Backpack off, unzipped, on the bench</span></div>
+        <div class="t"><span class="box"></span><span><b>Every paper out.</b> Anything to sign goes in the <b>IN tray</b></span></div>
+        <div class="t"><span class="box"></span><span>Lunchbox out and opened on the counter</span></div>
+        <div class="t"><span class="box"></span><span>Backpack zipped, back on its hook</span></div>
+        <div class="t"><span class="box"></span><span>Shoes paired in the row, coat on the hook</span></div>
+        <div class="warn"><b>Then your two missions.</b> Timer on. M 15 min, E 20 min.</div>
+      </div>
+
+      <div class="blk">
+        <div class="blkhead g">🌙 BEFORE BED · 5 MIN</div>
+        <div class="t"><span class="box"></span><span>Bedroom floor to its spots</span></div>
+        <div class="t"><span class="box"></span><span>Your stuff out of the living room</span></div>
+        <div class="t"><span class="box"></span><span>Plates and cups to the counter</span></div>
+        <div class="t"><span class="box"></span><span><b>Tomorrow's clothes out</b>, shoes in the cube</span></div>
+        <div class="t"><span class="box"></span><span><b>Backpack packed</b>, OUT tray emptied into it</span></div>
+        <div class="t"><span class="box"></span><span>The Door Test</span></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="blk">
+        <div class="blkhead">🍽️ AFTER DINNER · KITCHEN SHUTDOWN · 10 MIN</div>
+        <div class="warn" style="margin-top:0"><b>Mom and Dad put the food away.</b> Kids do not touch leftovers, containers, or the fridge.</div>
+        <div class="t"><span class="box"></span><span><b>1. Clear the table.</b> Both of you. Nothing starts till it is empty</span></div>
+        <div class="t"><span class="box m"></span><span><b>2. SCRAPE, do not rinse.</b> <b>[M]</b> Chunks in the trash, leave the film. The soap needs food to grab</span></div>
+        <div class="t"><span class="box"></span><span><b>3. Bottom rack.</b> <b>[E]</b> <b>Dirty side faces the middle.</b> Big stuff to the sides. Nothing touching</span></div>
+        <div class="t"><span class="box m"></span><span><b>4. Top rack.</b> <b>[M]</b> <b>Cups upside down</b> and tilted. Plastic on top only</span></div>
+        <div class="t"><span class="box"></span><span><b>5. Silverware.</b> <b>[E]</b> Handles up, <b>mix them up</b>, no two spoons stacked. Butter knives blade down</span></div>
+        <div class="t"><span class="box"></span><span><b>6. SPIN THE SPRAY ARMS</b> with your hand. <b>[E]</b> If one bumps, move the thing</span></div>
+        <div class="t"><span class="box"></span><span><b>7. Detergent in, door shut, start.</b> <b>[E]</b> Only if it is full</span></div>
+        <div class="t"><span class="box m"></span><span><b>8. Wipe the counters, then the table.</b> <b>[M]</b> Table last</span></div>
+        <div class="stop"><b>SHARP KNIVES ARE ADULTS ONLY.</b> Do not load them, unload them, or move them. See one in the sink? Leave it and tell a grown-up.</div>
+        <div class="warn"><b>🏆 KITCHEN CLOSED, +10 EACH.</b> If the whole thing gets done and nobody had to remind you. The job is not worth points. Starting it yourselves is.</div>
+      </div>
+
+      <div class="blk">
+        <div class="blkhead">🚫 NEVER IN THE DISHWASHER</div>
+        <div class="big">Sharp knives · Cast iron · Anything wooden · Insulated cups · Nonstick pans · Anything with a sticker on it</div>
+        <div class="warn" style="margin-top:7px">Not sure? Leave it by the sink and ask. That is always the right answer.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="sig">E self <span class="sigline"></span></div>
+    <div class="sig">M self <span class="sigline"></span></div>
+    <div class="sig">Verified <span class="sigline"></span></div>
+  </div>
+</div>
+
+<!-- ============ CARD 2: MONDAY ============ -->
+<div class="card">
+  <div class="chead"><div class="day">MON</div><div class="zonename">🍳 KITCHEN</div><div class="cap">M 15 · E 20</div></div>
+  <div class="sub">SPRAY FIRST, COME BACK LATER · TOP TO BOTTOM · ONE DIRECTION · GREEN RAG ONLY</div>
+  <div class="cols">
+    <div class="col">
+      <div class="who e">E</div>
+      <div class="mtitle">Mission 1 · Kitchen</div>
+      <div class="t"><span class="box"></span><span><b>Spray the sink and stovetop first</b>, then walk away and leave it</span></div>
+      <div class="t"><span class="box"></span><span>Wipe the <b>door handle and light switch</b></span></div>
+      <div class="t"><span class="box"></span><span>Clear the table to <b>bare wood</b>, then wipe it</span></div>
+      <div class="t"><span class="box"></span><span>Wipe the counters, top to bottom, one direction</span></div>
+      <div class="t"><span class="box"></span><span>Stove front <b>and the knobs</b>, fridge handles</span></div>
+      <div class="t"><span class="box"></span><span><b>Microwave INSIDE</b>, not just the door</span></div>
+      <div class="t"><span class="box"></span><span>Come back: scrub the sink and the faucet</span></div>
+      <div class="mtitle">Mission 2 · E's room reset</div>
+      <div class="t"><span class="box"></span><span>Bed made, floor completely clear</span></div>
+      <div class="t"><span class="box"></span><span>Desk and nightstand cleared off</span></div>
+      <div class="t"><span class="box"></span><span>Dirty clothes in the hamper, nothing under the bed</span></div>
+    </div>
+    <div class="col">
+      <div class="who m">M</div>
+      <div class="mtitle">Mission 1 · Kitchen</div>
+      <div class="t"><span class="box m"></span><span>Everything that is <b>not kitchen stuff</b> leaves the kitchen</span></div>
+      <div class="t"><span class="box m"></span><span>Spot-wipe the cabinet handles and any hand marks</span></div>
+      <div class="t"><span class="box m"></span><span>Empty the trash, new bag, <b>wipe the can if it is sticky</b></span></div>
+      <div class="t"><span class="box m"></span><span>Sweep the floor, <b>corners and under the table</b></span></div>
+      <div class="mtitle">Mission 2 · 💜 Zone A · Sleep and Totes</div>
+      <div class="t"><span class="box m"></span><span>Bed made, <b>Sleep Squad</b> on the pillows</span></div>
+      <div class="t"><span class="box m"></span><span>Headboard ledge is <b>decor only</b></span></div>
+      <div class="t"><span class="box m"></span><span>All 3 totes out, <b>lids SNAPPED</b>, slid back straight</span></div>
+      <div class="t"><span class="box m"></span><span><b>Nothing loose under the bed</b></span></div>
+      <div class="t"><span class="box m"></span><span>Window sill cleared, floor vents clear</span></div>
+      <div class="t"><span class="box m"></span><span>Floor around the bed <b>completely</b> clear</span></div>
+      <div class="warn"><b>Door Test tonight:</b> stand on the X, count what is out of place. 0 to 2 = pass.</div>
+    </div>
+  </div>
+  <div class="foot"><div class="sig">E self <span class="sigline"></span></div><div class="sig">M self <span class="sigline"></span></div><div class="sig">Verified <span class="sigline"></span></div></div>
+</div>
+
+<!-- ============ CARD 3: TUESDAY ============ -->
+<div class="card">
+  <div class="chead"><div class="day">TUE</div><div class="zonename">🚿 BATHROOM</div><div class="cap">M 15 · E 20</div></div>
+  <div class="sub">TOILET CLEANER GOES IN FIRST · RED RAG = TOILET ONLY · YELLOW RAG = SINK AND MIRROR</div>
+  <div class="cols">
+    <div class="col">
+      <div class="who e">E</div>
+      <div class="mtitle">Mission 1 · Bathroom</div>
+      <div class="t"><span class="box"></span><span><b>1. Squirt toilet cleaner under the rim FIRST.</b> Then walk away and do everything else</span></div>
+      <div class="t"><span class="box"></span><span>Wipe the <b>door handle and light switch</b></span></div>
+      <div class="t"><span class="box"></span><span><b>Clear the sink surface completely.</b> Toothbrushes in the holder, toothpaste away, hair stuff in its bin. <b>Bare counter</b></span></div>
+      <div class="t"><span class="box"></span><span>Wipe the counter and sink, then the mirror</span></div>
+      <div class="t"><span class="box"></span><span><b>Wipe the tub or shower walls</b> and the faucet</span></div>
+      <div class="t"><span class="box"></span><span><b>Come back: scrub inside the bowl AND up under the rim.</b> Flush</span></div>
+      <div class="t"><span class="box"></span><span>Wipe the outside: lid, seat, tank, base</span></div>
+      <div class="t"><span class="box"></span><span>Hang the towels straight</span></div>
+      <div class="mtitle">Mission 2 · 🪜 The Stairs</div>
+      <div class="t"><span class="box"></span><span>Carry off everything sitting on a step</span></div>
+      <div class="t"><span class="box"></span><span><b>Wipe the handrail on the way up</b></span></div>
+      <div class="t"><span class="box"></span><span><b>Top step DOWN.</b> Edges, corners, front lip first</span></div>
+      <div class="t"><span class="box"></span><span>Then the flat part, 2 or 3 slow passes</span></div>
+      <div class="t"><span class="box"></span><span><b>Do the risers</b>, the part you kick</span></div>
+      <div class="stop"><b>CORDLESS STICK VACUUM ONLY.</b> Never carry the big corded vacuum on the stairs.</div>
+    </div>
+    <div class="col">
+      <div class="who m">M</div>
+      <div class="mtitle">Mission 1 · Bathroom</div>
+      <div class="t"><span class="box m"></span><span><b>Every piece of clothing off the floor.</b> Dirty to the hamper, clean back to your room. None of it stays</span></div>
+      <div class="t"><span class="box m"></span><span>Everything else off the floor, bath toys in their bin</span></div>
+      <div class="t"><span class="box m"></span><span>Sweep <b>behind the door and around the toilet base</b></span></div>
+      <div class="t"><span class="box m"></span><span>Empty the trash, new bag in</span></div>
+      <div class="mtitle">Mission 2 · Trash Round and Entry Hooks</div>
+      <div class="t"><span class="box m"></span><span><b>Every trash can in the house</b> emptied, new bags in</span></div>
+      <div class="t"><span class="box m"></span><span>Backpacks and coats on the hooks</span></div>
+      <div class="t"><span class="box m"></span><span>Shoes matched and lined up at the garage door</span></div>
+      <div class="stop"><b>ONE PRODUCT ONLY.</b> Toilet cleaner goes in the bowl and nothing else goes in the bowl. Never add a second spray. Never bleach.</div>
+      <div class="warn">The toilet rag never touches the counter. The counter rag never touches the toilet.</div>
+      <div class="warn"><b>Door Test tonight.</b></div>
+    </div>
+  </div>
+  <div class="foot"><div class="sig">E self <span class="sigline"></span></div><div class="sig">M self <span class="sigline"></span></div><div class="sig">Verified <span class="sigline"></span></div></div>
+</div>
+
+<!-- ============ CARD 4: WEDNESDAY ============ -->
+<div class="card">
+  <div class="chead"><div class="day">WED</div><div class="zonename">🛋️ LIVING ROOM</div><div class="cap">M 15 · E 20</div></div>
+  <div class="sub">DUST HIGH FIRST, THEN WIPE, THEN FLOOR · BLUE RAG</div>
+  <div class="cols">
+    <div class="col">
+      <div class="who e">E</div>
+      <div class="mtitle">Mission 1 · Living room</div>
+      <div class="t"><span class="box"></span><span>Wipe the <b>door handle and light switch</b></span></div>
+      <div class="t"><span class="box"></span><span><b>Dust the high shelves and picture frames FIRST</b>, high to low</span></div>
+      <div class="t"><span class="box"></span><span><b>Wipe the remotes and controllers with rubbing alcohol.</b> Germiest thing in the room, nobody ever cleans them</span></div>
+      <div class="t"><span class="box"></span><span>Clear and wipe the coffee table and end tables</span></div>
+      <div class="t"><span class="box"></span><span><b>Clear and wipe the TV stand</b>, top AND shelves. Remotes to the remote spot, cords tucked</span></div>
+      <div class="t"><span class="box"></span><span>TV screen: <b>dry microfiber only</b></span></div>
+      <div class="mtitle">Mission 2 · E's desk and dresser</div>
+      <div class="t"><span class="box"></span><span>Clear the whole desk and dresser top</span></div>
+      <div class="t"><span class="box"></span><span>Put away what belongs somewhere else</span></div>
+      <div class="t"><span class="box"></span><span>Close every drawer all the way</span></div>
+      <div class="stop"><b>NEVER SPRAY GLASS CLEANER ON THE TV.</b> It permanently wrecks the screen coating. Dry microfiber, no paper towel. Picture frame glass is fine with glass cleaner. They look the same. They are not the same.</div>
+    </div>
+    <div class="col">
+      <div class="who m">M</div>
+      <div class="mtitle">Mission 1 · Living room</div>
+      <div class="t"><span class="box m"></span><span>Everything on the floor that is not furniture goes to <b>its real spot</b></span></div>
+      <div class="t"><span class="box m"></span><span>Cushions straightened, pillows up, blankets folded</span></div>
+      <div class="t"><span class="box m"></span><span><b>Look under the couch and behind the pillows</b></span></div>
+      <div class="t"><span class="box m"></span><span>Empty the trash</span></div>
+      <div class="mtitle">Mission 2 · 💜 Zone B · Desk and Dresser</div>
+      <div class="t"><span class="box m"></span><span><b>Desk mat cleared to bare mat</b>, chair pushed in</span></div>
+      <div class="t"><span class="box m"></span><span>Back ledge tidy, everything in the fidget caddy <b>actually in it</b></span></div>
+      <div class="t"><span class="box m"></span><span>Desk lower shelf bins <b>squared in a row</b>, lids on</span></div>
+      <div class="t"><span class="box m"></span><span><b>Dresser top down to 5 things:</b> lamp, jewelry stand, MVA box, frame, lava lamp</span></div>
+      <div class="t"><span class="box m"></span><span><b>All six drawers closed and flush.</b> Will not close = too full = fold it, do not shove it</span></div>
+      <div class="t"><span class="box m"></span><span>The four under-dresser bins pushed in</span></div>
+      <div class="t"><span class="box m"></span><span>Both pink towers closed, tops cleared</span></div>
+      <div class="t"><span class="box m"></span><span>All clothing off the floor and out of the corners</span></div>
+      <div class="warn">This desk is the <b>homework zone</b>. It has to start empty or homework has nowhere to go.</div>
+    </div>
+  </div>
+  <div class="foot"><div class="sig">E self <span class="sigline"></span></div><div class="sig">M self <span class="sigline"></span></div><div class="sig">Verified <span class="sigline"></span></div></div>
+</div>
+
+<!-- ============ CARD 5: THURSDAY ============ -->
+<div class="card">
+  <div class="chead"><div class="day">THU</div><div class="zonename">🚪 GARAGE DOOR ENTRY</div><div class="cap">M 15 · E 20</div></div>
+  <div class="sub">THE DOOR HANDLE IS THE MOST TOUCHED THING IN THE WHOLE HOUSE</div>
+  <div class="cols">
+    <div class="col">
+      <div class="who e">E</div>
+      <div class="mtitle">Mission 1 · Entry</div>
+      <div class="t"><span class="box"></span><span><b>Wipe the door handle, BOTH SIDES</b>, and the light switch</span></div>
+      <div class="t"><span class="box"></span><span>Every backpack on a hook, <b>zipped</b>, off the floor</span></div>
+      <div class="t"><span class="box"></span><span>Every coat and jacket hung. <b>None on the bench, none on the stair rail</b></span></div>
+      <div class="t"><span class="box"></span><span>Wipe the bench and the shelf, odds and ends to their real spots</span></div>
+      <div class="mtitle">Mission 2 · E's closet and drawers</div>
+      <div class="t"><span class="box"></span><span>Clean clothes folded and put where they belong</span></div>
+      <div class="t"><span class="box"></span><span>Drawers actually close</span></div>
+      <div class="t"><span class="box"></span><span>Shoes paired on the closet floor</span></div>
+    </div>
+    <div class="col">
+      <div class="who m">M</div>
+      <div class="mtitle">Mission 1 · Entry</div>
+      <div class="t"><span class="box m"></span><span><b>Every shoe matched into a pair</b></span></div>
+      <div class="t"><span class="box m"></span><span>All pairs in <b>one straight row against the wall</b></span></div>
+      <div class="t"><span class="box m"></span><span>Shoes that do not belong here go back to their own closet</span></div>
+      <div class="t"><span class="box m"></span><span>Shake out the mat, then sweep the entry floor</span></div>
+      <div class="mtitle">Mission 2 · 🪜 Stair Sweep (NO VACUUM)</div>
+      <div class="t"><span class="box m"></span><span>Carry off <b>every single thing</b> on every step. Nothing lives on the stairs</span></div>
+      <div class="t"><span class="box m"></span><span>Wipe the handrail, top to bottom</span></div>
+      <div class="t"><span class="box m"></span><span>Scuff marks on the risers with the <b>eraser sponge</b>, not a wet rag</span></div>
+      <div class="t"><span class="box m"></span><span>Check the corner of every step</span></div>
+      <div class="stop"><b>M DOES NOT VACUUM THE STAIRS.</b> That is E with the cordless, or a grown-up. This is a safety rule, not a fairness thing.</div>
+      <div class="warn"><b>Door Test tonight.</b></div>
+    </div>
+  </div>
+  <div class="foot"><div class="sig">E self <span class="sigline"></span></div><div class="sig">M self <span class="sigline"></span></div><div class="sig">Verified <span class="sigline"></span></div></div>
+</div>
+
+<!-- ============ CARD 6: FRIDAY ============ -->
+<div class="card">
+  <div class="chead"><div class="day">FRI</div><div class="zonename">🧹 FLOORS + 🎲 TOTE DUMP</div><div class="cap">M 15 · E 20</div></div>
+  <div class="sub">FLOORS ARE ALWAYS LAST · VACUUM BEFORE YOU MOP, ALWAYS</div>
+  <div class="cols">
+    <div class="col">
+      <div class="who e">E</div>
+      <div class="mtitle">Mission 1 · Floors</div>
+      <div class="t"><span class="box"></span><span>Vacuum the living room, <b>edges first</b>, then the middle</span></div>
+      <div class="t"><span class="box"></span><span>Vacuum the hallway and both bedrooms, <b>including under the beds</b></span></div>
+      <div class="t"><span class="box"></span><span>Sweep, then mop the kitchen floor</span></div>
+      <div class="t"><span class="box"></span><span><b>DUMP the mop water and refill it clean</b></span></div>
+      <div class="t"><span class="box"></span><span>Sweep, then mop the bathroom with the <b>fresh</b> water</span></div>
+      <div class="mtitle">Mission 2 · Tote Dump support crew</div>
+      <div class="t"><span class="box"></span><span>Run the 15 minute timer and the music</span></div>
+      <div class="t"><span class="box"></span><span>Walk the LIVES SOMEWHERE ELSE pile to its real spots</span></div>
+      <div class="t"><span class="box"></span><span><b>Take the GOES bag out to the car today</b></span></div>
+      <div class="stop"><b>NEVER carry kitchen mop water into the bathroom</b>, or the other way. Dump it, rinse the bucket, refill. Mopping a bathroom with kitchen water is worse than not mopping at all.</div>
+    </div>
+    <div class="col">
+      <div class="who m">M</div>
+      <div class="mtitle">Mission 1 · Floors</div>
+      <div class="t"><span class="box m"></span><span><b>Pick up every single thing off every floor first.</b> That is what makes vacuuming possible</span></div>
+      <div class="t"><span class="box m"></span><span>Sweep the entry and the garage door mat <b>last</b>, it is the dirtiest</span></div>
+      <div class="mtitle">Mission 2 · 💜 Zone C + 🎲 Tote Dump</div>
+      <div class="t"><span class="box m"></span><span>Stuffie basket <b>at or under the rim</b></span></div>
+      <div class="t"><span class="box m"></span><span>Barbie shelf reset, all 3 Dreamhouse floors cleared</span></div>
+      <div class="t"><span class="box m"></span><span><b>Books on both wall ledges, spines out</b></span></div>
+      <div class="t"><span class="box m"></span><span>Corner squared, closet baskets back, backpack hung</span></div>
+      <div class="t"><span class="box m"></span><span><b>Before photo from the X</b>, then dump the tote on the bed</span></div>
+      <div class="t"><span class="box m"></span><span>Three piles: <b>lives here / lives elsewhere / goes</b></span></div>
+      <div class="t"><span class="box m"></span><span><b>THE LID RULE.</b> Refill and try the lid. Will not close? One more thing goes</span></div>
+      <div class="t"><span class="box m"></span><span>Swap a few things with the <b>Rotation Tote</b> in the closet</span></div>
+      <div class="t"><span class="box m"></span><span><b>GOES bag leaves the house today.</b> Then the after photo</span></div>
+      <div class="warn"><b>M picks what goes. Not a grown-up.</b> Not sure? It goes in the Maybe Box and gets opened again in 4 weeks.</div>
+    </div>
+  </div>
+  <div class="foot"><div class="sig">E self <span class="sigline"></span></div><div class="sig">M self <span class="sigline"></span></div><div class="sig">Verified <span class="sigline"></span></div></div>
+</div>
+
+<!-- ============ CARD 7: M'S DOOR ============ -->
+<div class="card door">
+  <div class="chead"><div class="day">💜 M</div><div class="zonename">Bedroom Door Card</div><div class="cap">TAPE ME UP</div></div>
+
+  <div class="huge">🚪 THE DOOR TEST</div>
+  <div class="rule" style="text-align:center">
+    Stand on the <b>X</b>. Do not walk in.<br>
+    Count what you can see that is <b>not in its spot</b>.<br><br>
+    <span style="font-size:24px;font-weight:900;color:#12803f">0 to 2 = PASS</span><br>
+    More than 2 = fix it before anything else.<br><br>
+    <b>Five passes in a row this week = +50 points.</b>
+  </div>
+
+  <div class="cols" style="margin-top:8px">
+    <div class="col">
+      <div class="blkhead p">THE WEEK</div>
+      <div class="t"><span class="box m"></span><span><b>MON · ZONE A</b> Sleep and Totes</span></div>
+      <div class="t"><span class="box m"></span><span><b>WED · ZONE B</b> Desk and Dresser</span></div>
+      <div class="t"><span class="box m"></span><span><b>FRI · ZONE C</b> Play and Read, then TOTE DUMP</span></div>
+      <div class="t"><span class="box m"></span><span><b>TUE + THU</b> just pass the Door Test</span></div>
+
+      <div class="blkhead p" style="margin-top:14px">🧸 THE SLEEP SQUAD</div>
+      <div class="big"><b>Five</b> stuffed animals get to be on the bed. You pick which five, and you can swap them any time you want, as much as you want.<br><br>The Squad goes in the wash the first Saturday of the month.<br><br><b>Nobody is losing a stuffed animal. Five of them get a job.</b></div>
+    </div>
+    <div class="col">
+      <div class="blkhead p">🔒 THE LID RULE</div>
+      <div class="rule" style="border-color:#12803f;margin-top:0">
+        <b style="font-size:17px">If the lid does not close, one more thing goes.</b><br><br>
+        The tote is the limit. Nobody has to argue about it. <b>The lid decides.</b><br><br>
+        And <b>you</b> pick what goes. Not a grown-up. Even if a grown-up disagrees.
+      </div>
+
+      <div class="blkhead p" style="margin-top:14px">EVERYTHING IN ITS SPOT</div>
+      <div class="t"><span class="box m"></span><span>Under the bed = <b>3 totes, lids snapped. Nothing else, ever</b></span></div>
+      <div class="t"><span class="box m"></span><span>Desk = <b>bare mat</b></span></div>
+      <div class="t"><span class="box m"></span><span>Dresser top = lamp, jewelry stand, MVA box, frame, lava lamp</span></div>
+      <div class="t"><span class="box m"></span><span>All 6 drawers = <b>closed and flush</b></span></div>
+      <div class="t"><span class="box m"></span><span>Books = <b>the wall ledges, spines out</b></span></div>
+      <div class="t"><span class="box m"></span><span>Stuffies = the basket, <b>at or under the rim</b></span></div>
+      <div class="t"><span class="box m"></span><span>Clothes = hamper or drawers. <b>Never the floor</b></span></div>
+      <div class="t"><span class="box m"></span><span>Floor, sill, vents = <b>nothing</b></span></div>
+      <div class="warn"><b>One In, One Out.</b> Something new comes in? Something already in that tote leaves the same day.</div>
+    </div>
+  </div>
+  <div class="foot"><div class="sig">Door Test streak this week: <span class="sigline" style="min-width:150px"></span></div></div>
+</div>
+
+</body>
+</html>
