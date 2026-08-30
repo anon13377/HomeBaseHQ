@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekend + Sundays · Home Base HQ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="thu">
+  <h1>📅 Weekend + Sundays</h1>
+  <p>The stuff that does not belong on a school night</p>
+  <div class="motto">ONE SMALL BLOCK EACH SUNDAY, NOT ONE BIG ONE</div>
+</header>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>renderNav("monthly.html");</script>
+
+<section>
+  <div class="scorebar" id="scorebar"></div>
+
+  <div class="intro">
+    Weekday missions are capped at 15 minutes for M and 20 for E. Anything that does not fit lives here instead, so the weekday list never quietly grows until nobody can finish it. The monthly work is <strong>split across the Sundays of the month</strong> so no single Sunday is a slog.
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">🧺 Every weekend</span><span class="tag free">0 pts</span></div>
+    <div class="bbody">
+      <div id="weekend"></div>
+      <p style="margin:10px 0 0;font-size:13.5px;color:#678">Worth no points, like every other routine. Points are only for the two weekday missions and the Friday bonuses.</p>
+    </div>
+  </div>
+
+  <div id="thisSunday"></div>
+
+  <h2>The Sunday rotation</h2>
+  <p id="monthLine" style="font-size:15px"></p>
+  <div id="blocks"></div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">How the Sundays are picked</span></div>
+    <div class="bbody">
+      <p>The page works out which Sunday of the month today falls on and shows you that block. <strong>First Sunday is block 1, second Sunday is block 2</strong>, and so on. It is not a fixed date, so it keeps working every month without anybody editing anything.</p>
+      <p style="margin-bottom:0">Some months have five Sundays. The fifth is a catch-up Sunday: nothing new, just finish anything that got missed, and if nothing was missed it is a day off.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">🔜 Coming later</span><span class="tag new">NOT YET</span></div>
+    <div class="bbody">
+      <p style="margin-top:0">Jobs that are not yours yet, but will be. This is where they will land when they get added:</p>
+      <ul>
+        <li><strong>Helping with cooking.</strong> Prepping, measuring, and cooking alongside a grown-up.</li>
+        <li>The stove and the stovetop</li>
+        <li>The convection oven</li>
+        <li>Sinks and faucets</li>
+        <li>Toilets</li>
+      </ul>
+      <p style="margin-bottom:0">Nothing on this list is a job right now. Do not start any of it on your own. It is here so you can see where it is going.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">What each Sunday job is actually for</span></div>
+    <div class="bbody">
+      <table>
+        <tr><th style="width:38%">Job</th><th>Why it is on the list</th></tr>
+        <tr><td><strong>Pull and Vacuum under M's bed</strong></td><td>Under a bed is the dustiest square footage in any room and nobody ever looks. The weekly zone only checks that the totes are lined up, not what is underneath them.</td></tr>
+        <tr><td><strong>Sleep Squad through the wash</strong></td><td>Stuffed animals that sleep next to your face collect dust. Five of them is a washable number, which is the whole reason the Squad has a number.</td></tr>
+        <tr><td><strong>Both doormats, both sides</strong></td><td>Shaking a mat out does not get the ground-in grit. Washing it does, and both mats are the dirtiest textiles in the house.</td></tr>
+        <tr><td><strong>Open the Maybe Box</strong></td><td>If nobody went looking for it in four weeks, letting it go is easy, because it already proved itself.</td></tr>
+        <tr><td><strong>Baseboards</strong></td><td>They collect a grey line you stop seeing after a while, then notice all at once.</td></tr>
+        <tr><td><strong>Floor vents and registers</strong></td><td>Dust sitting on a vent gets blown around the whole room every time the heat kicks on.</td></tr>
+        <tr><td><strong>Cabinet fronts, top and bottom</strong></td><td>Weekly is only a spot-wipe of the handles and hand marks. Once a month the whole panel gets done.</td></tr>
+        <tr><td><strong>Windowsills</strong></td><td>Same as baseboards. Invisible until it is not.</td></tr>
+        <tr><td><strong>Wipe out the trash cans</strong></td><td>A new bag does nothing about what leaked into the bottom of the can. Kitchen and both bathrooms.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>Home Base HQ · <a href="index.html">Home</a> · <a href="points.html">Points</a></footer>
+
+<script>
+renderScorebar({hideJump:false});
+document.getElementById("weekend").innerHTML = WEEKEND.map((t,i)=> chk("wk-"+i, t, "e")).join("");
+
+(function(){
+  /* Everything is derived from THIS WEEK'S SUNDAY, not from today, so a week
+     that straddles a month boundary never contradicts itself on screen. */
+  const curSun = sundayOf(new Date());
+  const nth    = nthSundayOfMonth(curSun);
+  const fmt    = d => d.toLocaleDateString(undefined,{month:"long", day:"numeric"});
+  const mLabel = d => d.toLocaleDateString(undefined,{month:"long", year:"numeric"});
+
+  /* On a 5th Sunday the rotation has already finished for that month, so the
+     schedule people actually need to see is NEXT month's. */
+  const isCatchUp = (nth === 5);
+  const listMonth = isCatchUp ? new Date(curSun.getFullYear(), curSun.getMonth()+1, 1) : curSun;
+  const suns = sundaysInMonth(listMonth);
+
+  const today0 = new Date(); today0.setHours(0,0,0,0);
+  const cur = SUNDAY_BLOCKS.find(b => b.n === nth) || SUNDAY_BLOCKS[SUNDAY_BLOCKS.length-1];
+
+  document.getElementById("monthLine").innerHTML =
+    "<strong>" + mLabel(listMonth) + "</strong> has <strong>" + suns.length + " Sundays</strong>: " +
+    suns.map((d,i)=>{
+      const past = d < today0;
+      return "<span class='pill'" + (past ? " style='opacity:.45'" : "") + ">" +
+             fmt(d) + " · block " + (i+1) + (past ? " · done" : "") + "</span>";
+    }).join(" ") +
+    (isCatchUp ? "<br><span style='font-size:13.5px;color:#678'>This week is a 5th Sunday, so the rotation restarts on " +
+                 fmt(suns[0]) + ".</span>" : "");
+
+  document.getElementById("thisSunday").innerHTML =
+    '<div class="dtbig" style="border-color:var(--gold);background:#fff8ec;text-align:left">' +
+      '<div style="font-size:11.5px;font-weight:800;letter-spacing:1.6px;color:#8a6100">THIS SUNDAY</div>' +
+      '<div style="font-size:clamp(22px,4.5vw,32px);font-weight:900;color:#8a6100;line-height:1.15;margin:2px 0 8px">' +
+        fmt(curSun) + ' · Block ' + cur.n + ' · ' + cur.title +
+      '</div>' +
+      '<div id="curItems"></div>' +
+    '</div>';
+  document.getElementById("curItems").innerHTML =
+    cur.items.map((t,i)=> chk("sun-"+cur.n+"-"+i, t, "e")).join("");
+
+  document.getElementById("blocks").innerHTML = SUNDAY_BLOCKS.map(b=>{
+    const d = suns[b.n-1];
+    const isNow = (b.n === nth);
+    const past = d && d < today0;
+    return '<div class="block"'+(isNow?' style="border:2px solid var(--gold)"':(past?' style="opacity:.55"':''))+'>' +
+      '<div class="bhead"><span class="btitle">Sunday ' + b.n + ' · ' + b.title + '</span>' +
+      (d ? '<span class="tag'+(past?' free':'')+'">'+fmt(d)+'</span>' : '<span class="tag free">not this month</span>') +
+      (isNow ? '<span class="tag new">THIS WEEK</span>' : (past ? '<span class="tag free">already past</span>' : '')) +
+      '</div>' +
+      '<div class="bbody"><ul>' + b.items.map(t=>'<li>'+t+'</li>').join('') + '</ul></div></div>';
+  }).join('');
+
+  wireChecks();
+})();
+</script>
+</body>
+</html>

@@ -76,7 +76,13 @@ button.gold{background:var(--gold);color:#4a3200}
 .pill{display:inline-block;background:#e6ecea;color:#456;border-radius:14px;padding:2px 10px;font-size:12.5px;font-weight:600;margin:2px 3px 2px 0}
 figure{margin:0} figure img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
 figcaption{font-size:13px;color:#567;margin-top:6px;line-height:1.4}
-figure.no img{border:3px solid var(--red)} figure.no figcaption{color:#a13b34;font-weight:600}
+figure.no{position:relative}
+figure.no img{border:7px solid var(--red);box-shadow:0 0 0 3px #fff, 0 4px 14px rgba(224,85,78,.4)}
+figure.no figcaption{color:#a13b34;font-weight:800;font-size:15.5px;line-height:1.45;
+  background:#fdeceb;border:2px solid var(--red);border-radius:9px;padding:9px 11px;margin-top:8px}
+figure.no .notbadge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;
+  font-size:15px;font-weight:900;letter-spacing:1px;padding:7px 14px;border-radius:8px;
+  box-shadow:0 3px 10px rgba(0,0,0,.35);z-index:2}
 figure.yes img{border:3px solid var(--green)}
 .stepnum{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;
   align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none;margin-right:8px}
@@ -109,3 +115,59 @@ figure.yes img{border:3px solid var(--green)}
 .daynav{display:flex;justify-content:space-between;gap:10px;margin:22px 0 0;flex-wrap:wrap}
 footer{text-align:center;padding:24px 16px 40px;color:#678;font-size:14px}
 @media print{nav,.scorebar,.timerbox,button,.vbtn,.daynav{display:none}body{background:#fff}section{margin:12px auto}}
+
+/* ---- who filter: Both / E only / M only ---- */
+.whobar{display:inline-flex;gap:5px;background:#eef3f2;border-radius:20px;padding:3px}
+.wbtn{font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:16px;border:0;background:transparent;color:#5a6b6b;cursor:pointer}
+.wbtn:hover{background:#dde7e5;color:#334}
+.wbtn.on{background:var(--teal);color:#fff}
+.wbtn.e.on{background:var(--e);color:#fff}
+.wbtn.m.on{background:var(--m);color:#fff}
+body.only-e .kidcard.m,
+body.only-m .kidcard.e{display:none}
+body.only-e .grid2,
+body.only-m .grid2{grid-template-columns:1fr}
+body.only-e .onlym, body.only-m .onlye{display:none}
+body.only-e .stepline.m, body.only-m .stepline.e{display:none}
+body.only-e nav a.mpage{display:none}
+
+/* ---- the room banner at the top of each day ---- */
+.roombanner{background:#fff;border:1px solid var(--line);border-top:6px solid var(--teal);
+  border-radius:12px;padding:14px 18px;margin:0 0 14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.roombanner .rlabel{display:block;font-size:11.5px;font-weight:800;letter-spacing:1.6px;color:#8496a0}
+.roombanner .rname{display:block;font-size:clamp(24px,5vw,36px);font-weight:900;color:var(--teal-d);line-height:1.15;margin:2px 0}
+.roombanner .rsub{display:block;font-size:15px;color:#5a6b6b;font-weight:600}
+
+/* ---- dishwasher alternation strip ---- */
+.dishbar{background:#f2f7ff;border:1px solid #cfe0f5;border-left:5px solid var(--adult);
+  border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:14.3px;line-height:1.6}
+
+/* ---- inline step checkboxes (Kitchen Shutdown) ---- */
+.stepline{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:#fff;margin:7px 0}
+.stepline:hover{background:#f4faf8}
+.stepline input{margin-top:4px;width:19px;height:19px;flex:none;accent-color:var(--teal)}
+.stepline.m input{accent-color:var(--m)}
+.stepline input:checked ~ .stxt{opacity:.5;text-decoration:line-through}
+.stepline .snum{display:inline-flex;width:25px;height:25px;border-radius:50%;background:var(--teal);color:#fff;
+  align-items:center;justify-content:center;font-weight:800;font-size:13.5px;flex:none;margin-top:1px}
+.stepline.m .snum{background:var(--m)}
+.stepline .stxt{flex:1;font-size:14.4px;line-height:1.4}
+
+/* ---- big door test callout ---- */
+.dtbig{background:#eafaf0;border:3px solid var(--green);border-radius:16px;padding:20px;text-align:center;margin:16px 0}
+.dtbig .n{font-size:clamp(30px,7vw,46px);font-weight:900;color:var(--green-d);line-height:1.15}
+.dtstep{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:14px 16px;margin:10px 0}
+.dtstep .k{display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--m);color:#fff;
+  align-items:center;justify-content:center;font-weight:900;font-size:18px;flex:none}
+
+/* ---- the STRANGE acronym block ---- */
+.acro{background:#fff;border:2px solid var(--teal);border-radius:14px;padding:16px 18px;margin:16px 0;
+  box-shadow:0 3px 12px rgba(14,124,123,.12)}
+.acrohead{font-size:clamp(20px,4.4vw,30px);font-weight:900;letter-spacing:3px;color:var(--teal-d);
+  text-align:center;margin-bottom:12px;border-bottom:2px dashed var(--line);padding-bottom:10px}
+.acrorow{display:flex;gap:14px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #eef3f2;font-size:15px}
+.acrorow:last-child{border-bottom:0}
+.acroL{display:inline-flex;width:38px;height:38px;border-radius:9px;background:var(--teal);color:#fff;
+  align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}

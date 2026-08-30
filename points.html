@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Points and Extras · Home Base HQ</title>
+<title>Points · Home Base HQ</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<header class="thu">
-  <h1>🏆 Points and Extras</h1>
-  <p>What things are worth · Monthly jobs · Grown-up only jobs</p>
+<header class="fri">
+  <h1>🏆 Points</h1>
+  <p>What things are worth, and what a screen break costs</p>
   <div class="motto">POINTS ARE FOR TWO THINGS ONLY</div>
 </header>
 
@@ -22,106 +22,123 @@
   <div class="scorebar" id="scorebar"></div>
 
   <div class="danger">
-    <strong>The rule that stops the negotiating.</strong> Points exist for <strong>two things only</strong>: the two daily zone missions, and the Friday bonuses. Nothing else on this whole site is worth points and nothing else ever will be. Do not ask. The daily musts are unpaid because they are the price of living here, not a job.
+    <strong>The rule that stops the negotiating.</strong> Points exist for <strong>two things only</strong>: the two daily missions, and the Friday bonuses. Nothing else on this whole site is worth points and nothing else ever will be. Do not ask. The daily and weekend routines earn no points because they are the price of living here, not a job.
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">📊 This week, day by day</span><span class="tag new">LIVE</span></div>
+    <div class="bbody">
+      <p style="margin-top:0" id="weekHead"></p>
+      <div style="overflow-x:auto"><table id="scoretable"></table></div>
+      <p style="margin-bottom:0;font-size:13.5px;color:#678">This fills in as boxes get checked on the day pages. It clears every Sunday with the rest of the board.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="bhead"><span class="btitle">🖥️ The screen break</span><span class="tag new">THE ONE THAT MATTERS</span></div>
+    <div class="bbody">
+      <div class="dtbig" style="border-color:var(--gold);background:#fff8ec">
+        <div class="n" style="color:#8a6100">40 POINTS<br>+ HOMEWORK DONE<br>= 30 MINUTES</div>
+      </div>
+      <p style="font-size:16px">Both missions finished is 40 points. Homework finished is homework finished. When both of those are true, that is <strong>30 minutes of screen time</strong>.</p>
+      <p style="margin-bottom:0">Not one or the other. Both. 40 points with homework still sitting in the backpack is not 30 minutes, it is zero minutes and a reminder to go do your homework.</p>
+    </div>
   </div>
 
   <div class="block">
     <div class="bhead"><span class="btitle">What things are worth</span></div>
     <div class="bbody">
       <table>
-        <tr><th>Thing</th><th style="width:140px">Points</th></tr>
-        <tr><td>Zone of the Day (Mission 1)</td><td>20</td></tr>
-        <tr><td>Second mission (your room, stairs, trash round)</td><td>20</td></tr>
-        <tr><td><strong>A normal day</strong></td><td><strong>40</strong></td></tr>
-        <tr><td>Friday Tote Dump</td><td>+50</td></tr>
-        <tr><td>Beat the 15 minute Tote Dump timer</td><td>+15</td></tr>
-        <tr><td>Before and after photo from the X</td><td>+10</td></tr>
+        <tr><th>Thing</th><th style="width:150px">Points</th></tr>
+        <tr><td>Mission 1, the room of the day</td><td>20</td></tr>
+        <tr><td>Mission 2, your own room or your second job</td><td>20</td></tr>
+        <tr><td><strong>A normal day, both missions</strong></td><td><strong>40</strong></td></tr>
+        <tr><td>Friday Tote Dump, done, sorted and refilled</td><td>+50 each</td></tr>
+        <tr><td>Beat the 15 minute Tote Dump timer</td><td>+15 each</td></tr>
         <tr><td>Every lid in the room closes at Friday check</td><td>+25 each</td></tr>
-        <tr><td>Five Door Test passes in a row</td><td>+50</td></tr>
         <tr><td>Kitchen Shutdown with no reminder</td><td>+10 each, per day</td></tr>
-        <tr><td>Morning musts, backpack ritual, Kitchen Shutdown, unloading, night reset</td><td><strong>0. Required.</strong></td></tr>
+        <tr><td>Five <a href="doortest.html">Door Test</a> passes in a row <span class="tag m">M only</span></td><td>+50</td></tr>
+        <tr><td>Before-school routine, after-school routine, Kitchen Shutdown, dishwasher, night reset, weekend jobs</td><td><strong>0. Required.</strong></td></tr>
       </table>
-      <p style="margin-bottom:0">A clean week with no bonuses is <strong>200</strong>. A full week with everything is <strong>400</strong>.</p>
+      <p>Friday is a team night, so the Tote Dump bonuses pay <strong>both</strong> of you. E runs the timer, walks the "lives somewhere else" pile back, and takes the GOES bag out to the car, which is real work.</p>
+      <p style="margin-bottom:0">A clean week with no bonuses is <strong>200 each</strong>. A perfect week is <strong>340 for E</strong> and <strong>390 for M</strong>. M can go higher because the Door Test streak is worth 50 and it is her room that has to stay clean.</p>
     </div>
   </div>
 
-  <div class="grid2">
-    <div class="block"><div class="bhead"><span class="btitle">Break thresholds, school nights</span></div><div class="bbody">
+  <div class="block">
+    <div class="bhead"><span class="btitle">Weekly tiers</span></div>
+    <div class="bbody">
       <table>
-        <tr><th>Today</th><th>Screen time</th></tr>
-        <tr><td>20</td><td>30 min</td></tr>
-        <tr><td>40, both missions</td><td>1 hour</td></tr>
-        <tr><td>40 plus all the musts and a Door Test pass</td><td>1 hour 30</td></tr>
-      </table>
-      <p style="margin-bottom:0">Homework comes before screens no matter what the points say.</p>
-    </div></div>
-
-    <div class="block"><div class="bhead"><span class="btitle">Weekly tiers</span></div><div class="bbody">
-      <table>
-        <tr><th style="width:110px">Points</th><th>Reward</th></tr>
+        <tr><th style="width:130px">Points by Friday</th><th>Reward</th></tr>
         <tr><td>200</td><td>Pick a treat</td></tr>
-        <tr><td>280</td><td>Movie night</td></tr>
-        <tr><td>340</td><td>Game night</td></tr>
-        <tr><td>400</td><td>Family outing, or a Saturday screen day</td></tr>
+        <tr><td>250</td><td>Movie night</td></tr>
+        <tr><td>295</td><td>Game night</td></tr>
+        <tr><td>340</td><td>Family outing, or a Saturday screen day</td></tr>
       </table>
-    </div></div>
+      <p style="margin-bottom:0">Every tier is reachable by both of you. 340 is a perfect week for E, and M clears it with the Door Test streak still to spare. Totals reset Sunday along with the board.</p>
+    </div>
   </div>
 
   <div class="alert">
     <strong>Behavior rules, unchanged from the summer.</strong> No swearing. No yelling. No sass. 3 strikes today freezes breaks. 5 strikes in a week drops the weekly reward one tier. You can take a strike back off by helping without being asked.
   </div>
 
-  <h2>Monthly and grown-up jobs</h2>
-  <div class="intro">Everything that does not fit in a 15 or 20 minute weekday lives here. <strong>The monthly list happens on the first Saturday of the month</strong> so it has a real trigger instead of quietly never happening.</div>
-
-  <div class="grid2">
-    <div class="block"><div class="bhead"><span class="btitle">📅 First Saturday · 30 minutes · kids</span><span class="tag mon">MONTHLY</span></div><div class="bbody">
-      <div id="monthly"></div>
-    </div></div>
-
-    <div class="block"><div class="bhead"><span class="btitle">🧑 Grown-ups only</span><span class="tag adult">ADULT</span></div><div class="bbody">
-      <ul>
-        <li><strong>Sharp knives</strong>, always, in and out of the dishwasher</li>
-        <li><strong>Putting food away</strong> after dinner, and anything inside the fridge</li>
-        <li><strong>Vacuuming the stairs</strong> if the only vacuum is the big corded one</li>
-        <li>Any cleaner that is not the one approved kid spray</li>
-        <li>Anything bleach</li>
-        <li>Anything that needs a ladder or a step stool above waist height</li>
-        <li>The oven and the stovetop burners</li>
-        <li>Showerhead descaling</li>
-        <li>The <a href="validate.html">Sunday audit</a></li>
-        <li>Emptying the IN tray every night</li>
-      </ul>
-    </div></div>
+  <div class="block">
+    <div class="bhead"><span class="btitle">📝 The sheet</span><span class="tag new">LAST STEP EVERY DAY</span></div>
+    <div class="bbody">
+      <p style="margin-top:0">The laminated day card is the checklist. <strong>The sheet is the record.</strong> A card gets wiped clean every night, and this page clears itself every Sunday, so if the points never make it to the sheet the week has no score.</p>
+      <p style="margin-bottom:0">Last thing before you walk away: <strong>write today's points on the sheet, both of you, and have a grown-up initial it.</strong> If it is not in the sheet it did not happen.</p>
+    </div>
   </div>
 
   <div class="block">
-    <div class="bhead"><span class="btitle">📈 The age step, announced now so it is not a surprise later</span></div>
+    <div class="bhead"><span class="btitle">Where the rest of the work lives</span></div>
     <div class="bbody">
-      <p style="margin-bottom:0">E is doing harder work than M for the same points right now, and that is on purpose, because she is older and faster. <strong>On E's next birthday her cap goes to 25 minutes and she picks up the dishwasher filter and the stair vacuum with the cordless.</strong> On M's next birthday her cap goes to 20 minutes and she takes over the silverware. Saying it out loud in advance means nobody gets to argue that it was sprung on them.</p>
+      <p style="margin-bottom:0">Anything that does not fit inside the weekday time cap is on <a href="monthly.html"><strong>Weekend + Monthly</strong></a>: laundry and the garbage and recycling every weekend, and the bigger list on the first Sunday of the month. None of it is worth points either.</p>
     </div>
   </div>
 </section>
 
-<footer>Home Base HQ · <a href="index.html">Home</a> · <a href="COUNCIL-cleaning-system-2026-08-30.md">Why the system is built this way</a></footer>
+<footer>Home Base HQ · <a href="index.html">Home</a> · <a href="COUNCIL-cleaning-system-2026-08-30.md">Why the system is built this way (notes file)</a></footer>
 
 <script>
 renderScorebar({hideJump:false});
-const MONTHLY = [
- "<b>Pull and Vacuum</b> under M's bed: all three totes out, vacuum, wipe the lids, slide back",
- "Sleep Squad through the wash",
- "Wash the doormat with soap and water, <b>both sides</b>",
- "Baseboards in the living room",
- "Floor vents and registers",
- "Full cabinet fronts in the kitchen",
- "Windowsills",
- "Wipe out the trash cans themselves, not just new bags",
- "Rinse the dishwasher filter",
- "Bathroom exhaust fan cover",
- "Open the Maybe Box if it has been 4 weeks"
-];
-document.getElementById("monthly").innerHTML = MONTHLY.map((t,i)=> chk("mo-"+i, t, "e")).join("");
-wireChecks();
+
+(function(){
+  const sun = sundayOf(new Date());
+  const dateFor = id => {
+    const i = ["mon","tue","wed","thu","fri"].indexOf(id);
+    const d = new Date(sun); d.setDate(d.getDate() + 1 + i);
+    return d.toLocaleDateString(undefined,{month:"short", day:"numeric"});
+  };
+  document.getElementById("weekHead").innerHTML =
+    "Week of <strong>" + weekLabel(new Date()) + "</strong>";
+
+  let tot = {e:0,m:0}, max = {e:0,m:0};
+  let rows = "";
+  const today = todayId();
+  DAYS.forEach(d=>{
+    const sc = dayScore(d), mx = dayMax(d);
+    tot.e += sc.e; tot.m += sc.m; max.e += mx.e; max.m += mx.m;
+    const isToday = (d.id === today);
+    rows += '<tr'+(isToday?' style="background:#fff8ec"':'')+'>' +
+      '<td><a href="'+d.id+'.html"><strong>'+d.name.slice(0,3).toUpperCase()+'</strong></a> ' +
+        '<span style="color:#789;font-size:13px">'+dateFor(d.id)+'</span>' +
+        (isToday?' <span class="tag new">TODAY</span>':'') + '</td>' +
+      '<td>'+d.zone+'</td>' +
+      '<td class="onlye-cell"><strong style="color:var(--e)">'+sc.e+'</strong> <span style="color:#9aa">/ '+mx.e+'</span></td>' +
+      '<td class="onlym-cell"><strong style="color:var(--m-d)">'+sc.m+'</strong> <span style="color:#9aa">/ '+mx.m+'</span></td>' +
+      '</tr>';
+  });
+  document.getElementById("scoretable").innerHTML =
+    '<tr><th style="width:130px">Day</th><th>Room</th><th style="width:110px">E</th><th style="width:110px">M</th></tr>' +
+    rows +
+    '<tr style="background:#f0f7f5">' +
+      '<td colspan="2"><strong>WEEK TOTAL</strong></td>' +
+      '<td><strong style="color:var(--e);font-size:17px">'+tot.e+'</strong> <span style="color:#9aa">/ '+max.e+'</span></td>' +
+      '<td><strong style="color:var(--m-d);font-size:17px">'+tot.m+'</strong> <span style="color:#9aa">/ '+max.m+'</span></td>' +
+    '</tr>';
+})();
 </script>
 </body>
 </html>

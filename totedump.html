@@ -89,7 +89,6 @@
         <tr><th>Thing</th><th style="width:120px">Points</th></tr>
         <tr><td>Tote fully dumped, sorted, and refilled</td><td><strong>50</strong></td></tr>
         <tr><td>Beat the 15 minute timer</td><td><strong>+15</strong></td></tr>
-        <tr><td>Before and after photo from the X</td><td><strong>+10</strong></td></tr>
         <tr><td>Every lid in the room closes at Friday check</td><td><strong>+25 each</strong></td></tr>
         <tr><td>Five Door Test passes in a row this week</td><td><strong>+50</strong></td></tr>
       </table>
@@ -109,7 +108,6 @@ renderScorebar({hideJump:false});
 initTimer(15);
 
 const RULES = [
- "<b>Before photo.</b> Stand on the taped X. One picture of the tote, full and open.",
  "<b>Timer, 15 minutes.</b> Music on.",
  "<b>Dump the whole thing out on the bed.</b> All of it. Not \"go through it,\" dump it. You cannot sort what you cannot see.",
  "<b>🟩 LIVES HERE</b> pile: goes back in this tote.",
@@ -118,9 +116,8 @@ const RULES = [
  "<b>THE LID RULE.</b> Refill and try the lid. Will not close? One more thing goes.",
  "<b>Not sure?</b> Into the Maybe Box, opened again in 4 weeks.",
  "<b>Swap a few things with the Rotation Tote</b> in the closet.",
- "<b>The GOES bag leaves the house today.</b> It does not sit in the garage. A bag that sits is just a bigger tote.",
- "<b>After photo</b>, same spot as the before. That side by side is the actual reward."
-];
+ "<b>The GOES bag leaves the house today.</b> It does not sit in the garage. A bag that sits is just a bigger tote."
+ ];
 document.getElementById("rules").innerHTML =
   RULES.map((t,i)=> chk("td-rule-"+i, t, "m")).join("");
 wireChecks();
