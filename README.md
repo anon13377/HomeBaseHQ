@@ -17,6 +17,7 @@ A static site for a two-kid household cleaning system (E, 5th grade · M, 3rd gr
 | `validate.html` | The validation layer: three states, the Stranger Test, photo proof, the re-do policy, the Sunday audit. |
 | `points.html` | A live day-by-day scoreboard for the week, point values, the screen-break rule, the weekly tiers, and the sheet hand-off. |
 | `cards.html` | Seven print cards, one per page. Print on cardstock and laminate and they wipe clean with a dry erase marker. |
+| `CHANGELOG.md` | Every shipped change, newest first, with rule changes called out. Read by the ClaudeOps dashboard. |
 | `COUNCIL-…md` | The expert council session that produced this spec: the panel, the debates, the tiebreaks, the ranked agenda, and what was rejected. Read this to understand *why* anything is the way it is. |
 
 ## How the saving works

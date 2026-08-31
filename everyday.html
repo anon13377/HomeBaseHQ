@@ -49,10 +49,30 @@
   </div>
 
   <div class="block">
-    <div class="bhead"><span class="btitle">🍽️ AFTER DINNER · THE KITCHEN SHUTDOWN · about 10 minutes</span><span class="tag free">0 pts</span></div>
+    <div class="bhead"><span class="btitle">🍽️ AFTER DINNER · THE KITCHEN SHUTDOWN · 10 to 12 minutes</span><span class="tag free">0 pts</span></div>
     <div class="bbody">
       <div class="alert" style="margin-top:0"><strong>Mom and Dad put the food away.</strong> Kids do not touch leftovers, containers, or the fridge. That step is not yours. Skip straight past it.</div>
       <div id="dishPM" class="dishbar"></div>
+
+      <div class="danger" style="margin-bottom:0"><strong>&#129371; Glass rules. These are true the whole time, not one step.</strong>
+        <ul style="margin-bottom:0">
+          <li><strong>Never clang two glasses together</strong>, not even lightly. Glass chips at the top edge from a knock you can barely hear, and that chip is what cuts somebody later.</li>
+          <li><strong>Never rinse a glass dish over another glass.</strong> Drop it and you break both, with your hands right over the pieces. One glass thing at a time, over the empty side of the sink.</li>
+          <li><strong>Glass never goes under a pile of plates</strong>, where the next person reaching in cannot see it.</li>
+          <li><strong>A chipped or cracked glass is done.</strong> Do not wash it, do not put it in the dishwasher. Hand it to a grown-up.</li>
+        </ul>
+      </div>
+
+      <div class="danger" style="margin-bottom:0;background:#fde3e1"><strong>&#128721; Three hard stops.</strong>
+        <ul style="margin-bottom:0">
+          <li><strong>Never fill the sink up.</strong> Never put your hand into water you cannot see the bottom of. Rinse one thing at a time under running water, so you can always see what you are reaching for.</li>
+          <li><strong>If a glass breaks:</strong> hands out, water off, step back, get a grown-up. Do not pick up a single piece, not even the big ones.</li>
+          <li><strong>If you see a knife in the sink:</strong> do not reach for it and do not move it. Tell a grown-up.</li>
+        </ul>
+      </div>
+
+      <div class="alert" style="margin-bottom:0"><strong>Warm water, never all the way hot.</strong> You are knocking food off, not sanitising anything. The dishwasher does that part, with water far hotter than your hands should ever touch.</div>
+
       <div id="dinner"></div>
       <div class="good" style="margin-bottom:0"><strong>🏆 Kitchen Closed bonus, +10 each.</strong> If the whole Shutdown gets done and nobody had to remind you. The job itself is not worth points. Starting it yourselves is. Check that one off on <a href="index.html">today's day page</a>.</div>
     </div>
@@ -105,13 +125,15 @@ const NIGHT = ["Bedroom floor to its spots",
 
 const DINNER = [
   ["1","both","<b>Clear the table.</b> Both of you. Everything to the counter. Nothing else starts until the table is empty."],
-  ["2","m","<b>Scrape, do not rinse.</b> Chunks into the trash, leave the film. The detergent needs food to grab onto, so rinsing it all off actually makes it clean worse."],
-  ["3","e","<b>Load your rack.</b> Bottom rack: dirty side facing the middle, because that is where the sprayer is. Big things to the sides and back. Nothing touching anything."],
-  ["4","m","<b>Load your rack.</b> Top rack: cups, glasses and bowls upside down and tilted. Anything facing up fills with dirty water. Plastic goes on the top rack only."],
-  ["5","e","<b>Silverware.</b> Handles up, and mix them up. Never two spoons stacked cupped together, because water cannot get in between them."],
-  ["6","e","<b>Spin both spray arms with your hand.</b> If one bumps into something, move the thing. Skip this and half the load comes out dirty."],
-  ["7","e","<b>Detergent in, door shut, press start.</b> Only if it is actually full."],
-  ["8","m","<b>Wipe the counters, then the table.</b> Counters first, table last, so the table is the finish line."]
+  ["2","m","<b>Drain catcher in, before any water goes on.</b> It catches food bits, and it stops a spoon disappearing down the pipes. No catcher, no water."],
+  ["3","m","<b>Scrape the chunks into the trash.</b> Not down the sink."],
+  ["4","m","<b>Jet off what is stuck</b> with the sprayer. Hold the dish low and spray straight down into the sink. <b>Stop the second nothing is stuck on.</b> Do not make it shiny. A thin film of food left behind is exactly right, because the soap needs something to grab onto."],
+  ["5","e","<b>Load your rack.</b> Bottom rack: dirty side facing the middle, because that is where the sprayer is. Big things to the sides and back. Nothing touching anything."],
+  ["6","m","<b>Load your rack.</b> Top rack: cups, glasses and bowls upside down and tilted. Anything facing up fills with dirty water. Plastic goes on the top rack only."],
+  ["7","e","<b>Silverware.</b> Handles up, and mix them up. Never two spoons stacked cupped together, because water cannot get in between them."],
+  ["8","e","<b>Spin both spray arms with your hand.</b> If one bumps into something, move the thing. Skip this and half the load comes out dirty."],
+  ["9","e","<b>Detergent in, door shut, press start.</b> Only if it is actually full."],
+  ["10","m","<b>Empty the drain catcher into the trash</b>, then wipe the counters and the table. Counters first, table last, so the table is the finish line."]
 ];
 
 function fill(el, prefix, list, kid){
